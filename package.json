@@ -1,0 +1,16 @@
+{
+  "name": "parking-app",
+  "private": true,
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:server dev:client",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "start": "npm run build && npm run start -w server",
+    "test": "npm test -w server && npm test -w client"
+  },
+  "devDependencies": {
+    "npm-run-all": "^4.1.5"
+  }
+}
